@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Devanagari","Mukta",system-ui,sans-serif;background:#faf7f2;color:#222;line-height:1.5}
+header{background:#8a1c1c;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:1.4rem}
+header a{color:#fff;text-decoration:none}
+.cart-btn{background:#fff;color:#8a1c1c;border:0;border-radius:20px;padding:6px 14px;font-weight:700;font-size:1rem;cursor:pointer}
+main{max-width:960px;margin:0 auto;padding:16px}
+.note{background:#fff3cd;border:1px solid #e0c46c;padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
+.card .body{padding:10px 12px;flex:1;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:1.15rem}
+.price{font-weight:700;color:#8a1c1c;font-size:1.1rem}
+.btn{background:#8a1c1c;color:#fff;border:0;border-radius:8px;padding:10px;font-size:1rem;cursor:pointer;width:100%}
+.btn.wa{background:#1f9d55}
+.btn.secondary{background:#555}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid #8a1c1c;background:#fff;color:#8a1c1c;font-size:1.2rem;cursor:pointer}
+#cart{background:#fff;border-radius:12px;padding:14px;margin-top:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+#cart h2{margin-top:0}
+.line{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee;gap:8px}
+.total{font-size:1.2rem;font-weight:700;text-align:right;margin:10px 0}
+form label{display:block;margin:8px 0 2px;font-weight:600}
+form input,form textarea{width:100%;padding:9px;border:1px solid #ccc;border-radius:8px;font-size:1rem;font-family:inherit}
+.pay{display:flex;gap:16px;margin:6px 0}
+.pay label{font-weight:400;display:flex;gap:6px;align-items:center}
+.upi-box{background:#f0f7f2;border-radius:8px;padding:10px;margin-top:10px}
+.upi-box img{max-width:200px;display:block;margin:8px auto}
+footer{text-align:center;padding:20px;font-size:.9rem;color:#666}
+footer a{color:#8a1c1c;margin:0 6px}
+.page{background:#fff;border-radius:12px;padding:16px 20px}

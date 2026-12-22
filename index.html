@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>कुणाल ट्रेडर्स — Kunal Traders</title>
+<meta name="description" content="कुणाल ट्रेडर्स, हरनौत — मोज़ा, जैकेट, ट्राउज़र, तौलिया। WhatsApp पर ऑर्डर करें।">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><a href="index.html" id="shop-name">कुणाल ट्रेडर्स</a></h1>
+  <button class="cart-btn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 <span id="cart-count">0</span></button>
+</header>
+<main>
+  <div class="note" id="delivery-note"></div>
+  <div class="note" id="config-warning" hidden>⚠️ दुकान का WhatsApp नंबर या UPI ID अभी config.js में नहीं भरा गया है।</div>
+
+  <section class="grid" id="products"></section>
+
+  <section id="cart">
+    <h2>आपका कार्ट</h2>
+    <div id="cart-lines"><p>कार्ट खाली है।</p></div>
+    <div class="total">कुल: <span id="cart-total">₹0</span></div>
+
+    <form id="order-form" onsubmit="return false">
+      <label for="cname">नाम *</label>
+      <input id="cname" required autocomplete="name">
+      <label for="cphone">मोबाइल नंबर *</label>
+      <input id="cphone" required inputmode="tel" autocomplete="tel">
+      <label for="caddr">पूरा पता (गाँव/मोहल्ला, ज़िला, पिनकोड) *</label>
+      <textarea id="caddr" rows="3" required autocomplete="street-address"></textarea>
+
+      <label>पेमेंट कैसे करेंगे?</label>
+      <div class="pay">
+        <label><input type="radio" name="pay" value="UPI" checked> UPI</label>
+        <label><input type="radio" name="pay" value="COD"> कैश ऑन डिलीवरी</label>
+      </div>
+
+      <div class="upi-box" id="upi-box">
+        <div>UPI ID: <b id="upi-id-text"></b> <button type="button" id="copy-upi">कॉपी करें</button></div>
+        <img id="upi-qr" alt="UPI QR कोड" hidden>
+        <p><a class="btn secondary" id="upi-link" style="display:block;text-align:center;text-decoration:none">UPI ऐप से पेमेंट करें</a></p>
+        <small>पेमेंट के बाद WhatsApp पर स्क्रीनशॉट भेज दें।</small>
+      </div>
+
+      <p><button class="btn wa" id="send-order" type="button">WhatsApp पर ऑर्डर भेजें</button></p>
+      <p id="form-msg" style="color:#b00"></p>
+    </form>
+  </section>
+</main>
+<footer>
+  <div id="footer-addr"></div>
+  <a href="contact.html">संपर्क</a> · <a href="refund.html">वापसी नीति</a> · <a href="privacy.html">प्राइवेसी</a>
+</footer>
+<script src="config.js"></script>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>संपर्क करें — कुणाल ट्रेडर्स</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1><a href="index.html">कुणाल ट्रेडर्स</a></h1><a href="index.html">← दुकान</a></header>
+<main><div class="page"><h2>संपर्क करें</h2>
+<p><b>दुकान:</b> कुणाल ट्रेडर्स (Kunal Traders)</p>
+<p><b>पता:</b> <span data-c="address"></span></p>
+<p><b>WhatsApp:</b> <a id="wa-link"><span data-c="whatsappNumber"></span></a></p>
+<p><b>डिलीवरी:</b> <span data-c="deliveryArea"></span></p>
+<p>ऑर्डर, साइज़ या किसी भी सवाल के लिए WhatsApp पर मैसेज करें।</p>
+</div></main>
+<footer><a href="contact.html">संपर्क</a> · <a href="refund.html">वापसी नीति</a> · <a href="privacy.html">प्राइवेसी</a></footer>
+<script src="config.js"></script>
+<script>document.querySelectorAll("[data-c]").forEach(function(e){var v=SHOP_CONFIG[e.dataset.c];e.textContent=(v&&v.indexOf("PLACEHOLDER")!==0)?v:"(अभी सेट नहीं)";});
+var w=document.getElementById("wa-link");if(w&&SHOP_CONFIG.whatsappNumber.indexOf("PLACEHOLDER")!==0){w.href="https://wa.me/"+SHOP_CONFIG.whatsappNumber;}</script>
+</body></html>
