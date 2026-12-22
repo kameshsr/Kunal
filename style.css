@@ -31,3 +31,5 @@ form input,form textarea{width:100%;padding:9px;border:1px solid #ccc;border-rad
 footer{text-align:center;padding:20px;font-size:.9rem;color:#666}
 footer a{color:#8a1c1c;margin:0 6px}
 .page{background:#fff;border-radius:12px;padding:16px 20px}
+.upi-box img[hidden]{display:none}
+.pay input{width:auto}
