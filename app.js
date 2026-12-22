@@ -24,11 +24,18 @@
   }
   window.ktChange = change;
 
+  function cardHtml(p) {
+    return '<div class="card"><img src="' + p.image + '" alt="' + p.name + '" loading="lazy">' +
+      '<div class="body"><h3>' + p.name + '</h3><div class="price">' + money(p.price) + '</div>' +
+      '<div class="qty" id="q-' + p.id + '"></div></div></div>';
+  }
+
   function renderProducts() {
-    $("products").innerHTML = P.map(function (p) {
-      return '<div class="card"><img src="' + p.image + '" alt="' + p.name + '" loading="lazy">' +
-        '<div class="body"><h3>' + p.name + '</h3><div class="price">' + money(p.price) + '</div>' +
-        '<div class="qty" id="q-' + p.id + '"></div></div></div>';
+    var cats = window.CATEGORIES.slice();
+    P.forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
+    $("products").innerHTML = cats.map(function (c) {
+      var items = P.filter(function (p) { return p.category === c; });
+      return items.length ? '<h2 class="cat">' + c + '</h2><div class="grid">' + items.map(cardHtml).join("") + '</div>' : "";
     }).join("");
   }
 
