@@ -2,11 +2,22 @@
 
 सादी static साइट: कोई database या server नहीं। ग्राहक कार्ट भरता है और ऑर्डर WhatsApp पर दुकान के नंबर पर खुल जाता है। पेमेंट UPI या कैश ऑन डिलीवरी।
 
-## क्या बदलना है
+## सामान जोड़ना (फ़ोन या कंप्यूटर से)
+1. https://app.pagescms.org पर GitHub से साइन इन करें और `Kunal` खोलें।
+2. **Products** → **Add a product**: नाम, दाम, हिस्सा और फ़ोटो भरें, फिर Save करें। जितने चाहें उतने सामान जोड़ें।
+3. आख़िर में **Publish to website** दबाएँ। सब कुछ एक साथ साइट पर आ जाएगा।
+
+Save करने से साइट अपडेट नहीं होती (commit में `[skip netlify]` लिखा जाता है)। हर Publish में Netlify के 15 credits लगते हैं, और महीने में 300 मुफ़्त मिलते हैं। main में कोई PR merge करने पर भी साइट अपडेट होती है।
+
+## कौन सी फ़ाइल क्या करती है
+- `products/` — हर सामान की एक फ़ाइल
+- `categories.json` — हिस्से, और साइट पर उनका क्रम
+- `images/` — फ़ोटो
 - `config.js` — WhatsApp नंबर, UPI ID, UPI QR फ़ोटो, पता
-- `products.js` — सामान, दाम, फ़ोटो
-- `images/` — असली फ़ोटो यहाँ रखें (अभी placeholder SVG हैं)
+- `.pages.yml` — Pages CMS का फ़ॉर्म
+- `products.js` — अपने-आप बनती है, हाथ से न बदलें
+- `scripts/publish.py`, `.github/workflows/publish.yml` — Publish बटन का काम: सामान जाँचना, फ़ोटो छोटी करना, `products.js` बनाना
 
 ## चलाना
 कोई build नहीं। लोकल में: `python3 -m http.server` फिर http://localhost:8000
-होस्टिंग: फ़ोल्डर को Vercel / Netlify / GitHub Pages पर वैसे ही डाल दें।
+हाथ से `products/` बदला हो तो पहले: `pip install pillow` और `python3 scripts/publish.py`

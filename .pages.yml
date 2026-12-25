@@ -1,0 +1,100 @@
+# Pages CMS (https://app.pagescms.org) का फ़ॉर्म इसी फ़ाइल से बनता है।
+# "[skip netlify]" की वजह से Save करने पर साइट अपडेट नहीं होती।
+# साइट तभी अपडेट होती है जब "Publish to website" बटन दबाया जाए।
+
+media:
+  - name: photos
+    label: Photos (फ़ोटो)
+    icon: Image01
+    input: images
+    output: images
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+
+content:
+  - name: products
+    label: Products (सामान)
+    icon: ShoppingBag01
+    type: collection
+    path: products
+    format: json
+    filename: '{year}{month}{day}-{hour}{minute}{second}.json'
+    subfolders: false
+    create:
+      label: Add a product
+    operations:
+      rename: false
+    view:
+      primary: name
+      fields: [image, name, price, category]
+      search: [name, category]
+      sort: [name, price, category]
+    fields:
+      - name: name
+        label: Product name (सामान का नाम)
+        description: Customers see this name. Example - जेंट्स शर्ट
+        type: string
+        required: true
+        options:
+          maxlength: 60
+      - name: price
+        label: Price in ₹ (दाम)
+        description: Only the number. Example - 250
+        type: number
+        required: true
+        options:
+          min: 1
+      - name: category
+        label: Category (हिस्सा)
+        description: Where the product shows on the website. To make a new one, open Categories.
+        type: reference
+        required: true
+        options:
+          collection: categories
+          value: '{name}'
+          label: '{name}'
+          search: name
+      - name: image
+        label: Photo (फ़ोटो)
+        description: One clear photo of one product, taken close up. Big photos are made smaller when you publish.
+        type: image
+        required: true
+
+  - name: categories
+    label: Categories (हिस्से)
+    icon: Folder01
+    type: file
+    path: categories.json
+    list: true
+    operations: false
+    fields:
+      - name: name
+        label: Category name (हिस्से का नाम)
+        description: The website shows categories in this order. Add new ones, but do not rename one that products already use.
+        type: string
+        required: true
+        options:
+          maxlength: 40
+
+actions:
+  - name: publish
+    label: Publish to website
+    icon: Rocket01
+    workflow: publish.yml
+    ref: main
+    cancelable: false
+    confirm:
+      title: Publish to website?
+      message: Everything you saved goes live together. Each publish uses 15 of the 300 free Netlify credits you get every month, so add all your products first.
+      button: Publish
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      create: '[skip netlify] Add {path}'
+      update: '[skip netlify] Update {path}'
+      delete: '[skip netlify] Delete {path}'
+      rename: '[skip netlify] Rename {oldPath} to {newPath}'
