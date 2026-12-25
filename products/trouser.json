@@ -1,8 +1,8 @@
 {
-  "name": "ट्राउज़र",
   "nameEn": "Trouser",
+  "order": 3,
+  "name": "ट्राउज़र",
   "price": 400,
   "category": "जेंट्स",
-  "image": "images/trouser.svg",
-  "order": 3
+  "image": "images/img20261225142606.jpg"
 }
