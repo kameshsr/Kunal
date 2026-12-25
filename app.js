@@ -3,6 +3,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return C.currency + n; };
   var isSet = function (v) { return v && v.indexOf("PLACEHOLDER") !== 0; };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
   var KEY = "kt_cart";
   var cart = {};
   try { cart = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { cart = {}; }
@@ -25,8 +26,8 @@
   window.ktChange = change;
 
   function cardHtml(p) {
-    return '<div class="card"><img src="' + p.image + '" alt="' + p.name + '" loading="lazy">' +
-      '<div class="body"><h3>' + p.name + '</h3><div class="price">' + money(p.price) + '</div>' +
+    return '<div class="card"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' +
+      '<div class="body"><h3>' + esc(p.name) + '</h3><div class="price">' + money(p.price) + '</div>' +
       '<div class="qty" id="q-' + p.id + '"></div></div></div>';
   }
 
@@ -35,7 +36,7 @@
     P.forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
     $("products").innerHTML = cats.map(function (c) {
       var items = P.filter(function (p) { return p.category === c; });
-      return items.length ? '<h2 class="cat">' + c + '</h2><div class="grid">' + items.map(cardHtml).join("") + '</div>' : "";
+      return items.length ? '<h2 class="cat">' + esc(c) + '</h2><div class="grid">' + items.map(cardHtml).join("") + '</div>' : "";
     }).join("");
   }
 
@@ -50,7 +51,7 @@
     $("cart-count").textContent = ids.reduce(function (s, id) { return s + cart[id]; }, 0);
     $("cart-lines").innerHTML = ids.length === 0 ? "<p>कार्ट खाली है।</p>" : ids.map(function (id) {
       var p = find(id);
-      return '<div class="line"><span>' + p.name + ' × ' + cart[id] + '</span>' +
+      return '<div class="line"><span>' + esc(p.name) + ' × ' + cart[id] + '</span>' +
         '<span class="qty"><button onclick="ktChange(\'' + id + '\',-1)">−</button><button onclick="ktChange(\'' + id + '\',1)">+</button></span>' +
         '<b>' + money(p.price * cart[id]) + '</b></div>';
     }).join("");
