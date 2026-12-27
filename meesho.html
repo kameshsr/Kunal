@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fill Meesho's Excel — Kunal Traders</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.pick{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee}
+.pick input{width:20px;height:20px;margin-top:3px;flex:none}
+.pick small,#report li{overflow-wrap:anywhere}
+.pick small{display:block;color:#666}
+.ok{color:#1f7a45}
+#report h3{margin:14px 0 4px}
+#report ul{margin:0;padding-left:20px}
+#error{color:#b00;font-weight:600}
+</style>
+</head>
+<body>
+<header><h1><a href="index.html">कुणाल ट्रेडर्स</a></h1><a href="index.html">← Shop</a></header>
+<main><div class="page">
+  <h2>Fill Meesho's Excel</h2>
+  <p>This page copies your product details from the panel into Meesho's own Excel file. The file stays on your device.</p>
+
+  <h3>1. Choose the products</h3>
+  <p>One Excel file is for one Meesho category, so choose only products of that category.</p>
+  <div id="products"><p>Loading your saved products…</p></div>
+
+  <h3>2. Choose Meesho's Excel file</h3>
+  <p>In Meesho's supplier panel, open Catalog Upload, then Add Bulk Catalog. Choose the category and download the template.</p>
+  <p><input type="file" id="file" accept=".xlsx" aria-label="Meesho's Excel file"></p>
+
+  <h3>3. Get the filled file</h3>
+  <p><button class="btn" id="fill" type="button" disabled>Fill the Excel</button></p>
+  <p id="error" role="alert"></p>
+  <div id="report" aria-live="polite"></div>
+</div></main>
+<script src="meesho.js"></script>
+</body>
+</html>
