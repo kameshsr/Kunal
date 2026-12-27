@@ -8,7 +8,7 @@ window.SHOP_CONFIG = {
   whatsappNumber: "918809692924",
 
   // UPI ID: जैसे kunaltraders@okaxis
-  upiId: "kameshsr1338-1@okicici",
+  upiId: "kameshsr1338@ybl",
 
   // UPI QR की फ़ोटो (वैकल्पिक): images/upi-qr.png डालें और यहाँ रास्ता लिखें, नहीं तो "" रहने दें
   upiQrImage: "",
