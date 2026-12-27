@@ -4,5 +4,13 @@
   "price": 40,
   "category": "लेडीज़",
   "image": "images/moza-ladies.jpg",
-  "order": 4
+  "order": 4,
+  "meesho": {
+    "genericName": "Socks",
+    "sizes": [
+      {
+        "size": "Free Size"
+      }
+    ]
+  }
 }

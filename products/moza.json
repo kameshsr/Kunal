@@ -4,5 +4,13 @@
   "price": 40,
   "category": "जेंट्स",
   "image": "images/moza.jpg",
-  "order": 1
+  "order": 1,
+  "meesho": {
+    "genericName": "Socks",
+    "sizes": [
+      {
+        "size": "Free Size"
+      }
+    ]
+  }
 }

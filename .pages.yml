@@ -61,6 +61,157 @@ content:
         type: image
         required: true
 
+      # Meesho की Excel के लिए। सब optional है, वेबसाइट पर कुछ नहीं दिखता। कौन सी जानकारी किस कॉलम में जाती है: meesho/columns.json
+      - name: meesho
+        label: Meesho details (Meesho के लिए)
+        description: Optional. Fill this only for products you want to sell on Meesho. Your shop page does not show it, but this project is public, so never write your buying price or bank details here.
+        type: object
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+        fields:
+          - name: title
+            label: Name on Meesho, in English
+            description: Do not write price, weight or size here. Example - Men Cotton Ankle Socks
+            type: string
+            options:
+              maxlength: 150
+          - name: description
+            label: Description, in English
+            description: Two or three simple lines about the product.
+            type: text
+          - name: genericName
+            label: Common name
+            description: What people call this kind of product. Example - Socks
+            type: string
+          - name: price
+            label: Meesho price in ₹, for one pack
+            type: number
+            options:
+              min: 1
+          - name: returnsPrice
+            label: Lower price with fewer returns in ₹ (you can leave this empty)
+            description: A buyer who pays this price can return only a wrong or damaged product. It must be less than the Meesho price.
+            type: number
+            options:
+              min: 1
+          - name: mrp
+            label: MRP in ₹, for one pack
+            description: As printed on the label. It must be more than the Meesho price.
+            type: number
+            options:
+              min: 1
+          - name: packQuantity
+            label: Pieces in one pack
+            description: The number that Meesho calls Net Quantity. Example - 3
+            type: number
+            options:
+              min: 1
+          - name: weight
+            label: Weight of one pack in grams
+            description: Weigh the product without its packing. Only the number.
+            type: number
+            options:
+              min: 1
+          - name: sizes
+            label: Sizes and stock
+            description: One line for each size. Socks have only one size on Meesho, called Free Size.
+            type: object
+            list:
+              collapsible:
+                summary: '{size}: {stock}'
+            fields:
+              - name: size
+                label: Size
+                description: Example - Free Size, M, L, XL
+                type: string
+                required: true
+              - name: stock
+                label: How many packs you have
+                type: number
+                options:
+                  min: 0
+          - name: color
+            label: Colour
+            description: Example - Black, White, Navy Blue, Multicolor
+            type: string
+          - name: fabric
+            label: Fabric
+            description: As written on the label. Example - Cotton, Cotton Blend, Polyester, Nylon, Wool
+            type: string
+          - name: lengthStyle
+            label: Sock length (only for socks)
+            type: select
+            options:
+              values: [No show, Ankle length, Crew Length, Mid calf, Knee length, Thigh high]
+          - name: productLength
+            label: Length in cm
+            description: Lay the product flat and measure it.
+            type: number
+          - name: productWidth
+            label: Width in cm
+            type: number
+          - name: productHeight
+            label: Thickness in cm
+            type: number
+          - name: country
+            label: Country where it was made
+            description: As written on the label. Example - India
+            type: string
+          - name: makerName
+            label: Maker's name
+            description: Look for "Manufactured by" on the label, or ask your wholesaler.
+            type: string
+          - name: makerAddress
+            label: Maker's address
+            type: string
+          - name: makerPincode
+            label: Maker's PIN code
+            type: string
+          - name: photoLinks
+            label: Meesho photo links
+            description: Upload the photos in Images Bulk Upload in Meesho's supplier panel, then paste the links here. The first one is the front photo.
+            type: string
+            list:
+              max: 4
+          - name: more
+            label: Any other Meesho column
+            description: Use this when Meesho's Excel asks for something that is not in this form.
+            type: object
+            list:
+              collapsible:
+                summary: '{column}: {value}'
+            fields:
+              - name: column
+                label: Column name, exactly as in the Excel
+                description: Example - Pattern
+                type: string
+                required: true
+              - name: value
+                label: Value
+                description: Example - Solid
+                type: string
+                required: true
+
+  - name: meesho-shop
+    label: Meesho packing details
+    icon: PackageIcon
+    type: file
+    path: meesho/shop.json
+    format: json
+    operations: false
+    fields:
+      - name: packerName
+        label: Packer's name
+        description: Who packs the products. If you pack them yourself, write your shop's name. This goes into every row of Meesho's Excel, and this project is public.
+        type: string
+      - name: packerAddress
+        label: Packer's address
+        type: string
+      - name: packerPincode
+        label: Packer's PIN code
+        type: string
+
   - name: categories
     label: Categories (हिस्से)
     icon: Folder01

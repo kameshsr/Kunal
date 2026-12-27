@@ -9,12 +9,22 @@
 
 Save करने से साइट अपडेट नहीं होती (commit में `[skip netlify]` लिखा जाता है)। हर Publish में Netlify के 15 credits लगते हैं, और महीने में 300 मुफ़्त मिलते हैं। main में कोई PR merge करने पर भी साइट अपडेट होती है।
 
+## Meesho की Excel भरना
+1. Pages CMS में सामान खोलें और **Meesho details** भरें। **Meesho packing details** एक ही बार भरना है। यह repo public है: ख़रीद का दाम, बैंक, PAN या Enrolment ID यहाँ न लिखें।
+2. Meesho के supplier panel में **Catalog Upload** → **Add Bulk Catalog** से अपनी category की Excel डाउनलोड करें।
+3. साइट पर `/meesho.html` खोलें, उसी category के सामान चुनें, Excel चुनें और **Fill the Excel** दबाएँ। पेज बताता है कि क्या खाली रह गया।
+
+पेज सेव की हुई जानकारी सीधे GitHub से पढ़ता है, इसलिए इसके लिए Publish दबाना ज़रूरी नहीं। Excel आपके ही फ़ोन या कंप्यूटर पर रहती है।
+
+Meesho किसी कॉलम का नाम बदले तो सिर्फ़ `meesho/columns.json` में `column` बदलें। कॉलम Excel से नाम देखकर मिलाए जाते हैं, इसलिए उनका क्रम मायने नहीं रखता।
+
 ## कौन सी फ़ाइल क्या करती है
 - `products/` — हर सामान की एक फ़ाइल
 - `categories.json` — हिस्से, और साइट पर उनका क्रम
 - `images/` — फ़ोटो
 - `config.js` — WhatsApp नंबर, UPI ID, UPI QR फ़ोटो, पता
 - `.pages.yml` — Pages CMS का फ़ॉर्म
+- `meesho.html`, `meesho.js`, `meesho/` — Meesho की Excel भरने का पेज, कॉलमों का मिलान और पैक करने वाले का पता
 - `products.js` — अपने-आप बनती है, हाथ से न बदलें
 - `scripts/publish.py`, `.github/workflows/publish.yml` — Publish बटन का काम: सामान जाँचना, फ़ोटो छोटी करना, `products.js` बनाना
 
