@@ -45,6 +45,12 @@ content:
         required: true
         options:
           min: 1
+      - name: packSize
+        label: Pack size (वज़न या मात्रा)
+        description: Optional. What one pack holds, as written on the pack. Example - 1 kg, 400 g, 200 ml. Leave it empty for clothes.
+        type: string
+        options:
+          maxlength: 20
       - name: category
         label: Category (हिस्सा)
         description: Where the product shows on the website. To make a new one, open Categories.

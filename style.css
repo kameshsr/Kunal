@@ -11,6 +11,7 @@ main{max-width:960px;margin:0 auto;padding:16px}
 .card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#f3f0e9}
 .card .body{padding:10px 12px;flex:1;display:flex;flex-direction:column;gap:6px}
 .card h3{margin:0;font-size:1.15rem}
+.pack{color:#666;font-size:.95rem}
 .price{font-weight:700;color:#8a1c1c;font-size:1.1rem}
 .btn{background:#8a1c1c;color:#fff;border:0;border-radius:8px;padding:10px;font-size:1rem;cursor:pointer;width:100%}
 .btn.wa{background:#1f9d55}
