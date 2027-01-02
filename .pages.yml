@@ -66,6 +66,35 @@ content:
         description: One clear photo of one product, taken close up. Big photos are made smaller when you publish.
         type: image
         required: true
+      - name: soldOut
+        label: Sold out (स्टॉक ख़त्म)
+        description: Tick this when the whole product is finished. Customers still see it, but can't order it. If only one colour is finished, tick it inside that colour below.
+        type: boolean
+      - name: colors
+        label: Colours (रंग)
+        description: Optional. Add one entry for each colour. Customers pick one before they order. All colours have the same price. If you remove every colour, customers can order without picking one.
+        type: object
+        list:
+          collapsible:
+            summary: '{name}'
+        fields:
+          - name: name
+            label: Colour name (रंग का नाम)
+            description: Only one colour here. Example - Black
+            type: string
+            required: true
+            pattern:
+              regex: '^[^,|]*$'
+              message: Write only one colour here. Add a new entry for the next colour.
+            options:
+              maxlength: 30
+          - name: image
+            label: Photo of this colour (इस रंग की फ़ोटो)
+            description: Optional. It shows when the customer picks this colour. Without it, the main photo stays.
+            type: image
+          - name: soldOut
+            label: This colour is sold out (यह रंग ख़त्म)
+            type: boolean
 
       # Meesho की Excel के लिए। सब optional है, वेबसाइट पर कुछ नहीं दिखता। कौन सी जानकारी किस कॉलम में जाती है: meesho/columns.json
       - name: meesho
@@ -138,8 +167,8 @@ content:
                 options:
                   min: 0
           - name: color
-            label: Colour
-            description: Example - Black, White, Navy Blue, Multicolor
+            label: Colour for Meesho's Excel
+            description: Only for Meesho. Your website uses the Colours box above. Example - Black, White, Navy Blue, Multicolor
             type: string
           - name: fabric
             label: Fabric

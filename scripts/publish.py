@@ -67,13 +67,43 @@ for photo in sorted(IMAGES.iterdir()):
 
 categories = [c["name"].strip() for c in read(ROOT / "categories.json") or [] if (c.get("name") or "").strip()]
 
+
+def read_colors(p, label):
+    """The colours of one product, as the website needs them."""
+    colors, seen = [], set()
+    for c in p.get("colors") or []:
+        name, image = str(c.get("name") or "").strip(), c.get("image") or ""
+        if not name and not image:
+            continue
+        if not name:
+            errors.append(f"{label}: a colour has a photo but no name")
+        elif name.lower() in seen:
+            errors.append(f"{label}: the colour {name} is there twice")
+        seen.add(name.lower())
+        if image and not is_photo(image):
+            errors.append(f"{label}: the photo of the colour {name} is missing")
+        color = {"name": name}
+        if image:
+            color["image"] = image
+        if c.get("soldOut") is True:
+            color["soldOut"] = True
+        colors.append(color)
+    return colors
+
+
+def is_photo(image):
+    return bool(re.fullmatch(r"images/[^/]+", image)) and (ROOT / image).is_file()
+
+
 items = []
 for f in sorted(PRODUCTS.glob("*.json")):
     p = read(f)
     if p is None:
         continue
-    if p.get("image") in moved:
-        p["image"] = moved[p["image"]]
+    with_photo = [x for x in [p, *(p.get("colors") or [])] if x.get("image") in moved]
+    for x in with_photo:
+        x["image"] = moved[x["image"]]
+    if with_photo:
         f.write_text(json.dumps(p, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     name = (p.get("name") or "").strip()
     label = name or f.name
@@ -86,7 +116,7 @@ for f in sorted(PRODUCTS.glob("*.json")):
         errors.append(f"{label}: price is missing or wrong")
     if not category:
         errors.append(f"{label}: category is missing")
-    if not re.fullmatch(r"images/[^/]+", image) or not (ROOT / image).is_file():
+    if not is_photo(image):
         errors.append(f"{label}: photo is missing")
     item = {
         "id": f.stem, "category": category, "name": name,
@@ -95,6 +125,11 @@ for f in sorted(PRODUCTS.glob("*.json")):
     pack_size = str(p.get("packSize") or "").strip()
     if pack_size:
         item["packSize"] = pack_size
+    colors = read_colors(p, label)
+    if colors:
+        item["colors"] = colors
+    if p.get("soldOut") is True:
+        item["soldOut"] = True
     items.append((p.get("order") or 10**9, f.stem, item))
 
 if errors:
