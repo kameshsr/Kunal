@@ -13,6 +13,7 @@
   $("footer-addr").textContent = C.name + " (" + C.nameEn + "), " + C.address;
   if (!isSet(C.whatsappNumber) || !isSet(C.upiId)) $("config-warning").hidden = false;
 
+  function fullName(p) { return p.name + (p.packSize ? " (" + p.packSize + ")" : ""); }
   function save() { localStorage.setItem(KEY, JSON.stringify(cart)); }
   function find(id) { return P.filter(function (p) { return p.id === id; })[0]; }
   function total() {
@@ -27,7 +28,8 @@
 
   function cardHtml(p) {
     return '<div class="card"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' +
-      '<div class="body"><h3>' + esc(p.name) + '</h3><div class="price">' + money(p.price) + '</div>' +
+      '<div class="body"><h3>' + esc(p.name) + '</h3>' +
+      (p.packSize ? '<div class="pack">' + esc(p.packSize) + '</div>' : '') + '<div class="price">' + money(p.price) + '</div>' +
       '<div class="qty" id="q-' + p.id + '"></div></div></div>';
   }
 
@@ -51,7 +53,7 @@
     $("cart-count").textContent = ids.reduce(function (s, id) { return s + cart[id]; }, 0);
     $("cart-lines").innerHTML = ids.length === 0 ? "<p>कार्ट खाली है।</p>" : ids.map(function (id) {
       var p = find(id);
-      return '<div class="line"><span>' + esc(p.name) + ' × ' + cart[id] + '</span>' +
+      return '<div class="line"><span>' + esc(fullName(p)) + ' × ' + cart[id] + '</span>' +
         '<span class="qty"><button onclick="ktChange(\'' + id + '\',-1)">−</button><button onclick="ktChange(\'' + id + '\',1)">+</button></span>' +
         '<b>' + money(p.price * cart[id]) + '</b></div>';
     }).join("");
@@ -94,7 +96,7 @@
     if (!isSet(C.whatsappNumber)) { msg.textContent = "दुकान का WhatsApp नंबर अभी सेट नहीं है।"; return; }
 
     var lines = ["*नया ऑर्डर — " + C.name + "*", ""];
-    ids.forEach(function (id, i) { var p = find(id); lines.push((i + 1) + ". " + p.name + " × " + cart[id] + " = " + money(p.price * cart[id])); });
+    ids.forEach(function (id, i) { var p = find(id); lines.push((i + 1) + ". " + fullName(p) + " × " + cart[id] + " = " + money(p.price * cart[id])); });
     lines.push("", "*कुल: " + money(total()) + "*",
       "पेमेंट: " + (payMode() === "UPI" ? "UPI" : "कैश ऑन डिलीवरी"), "",
       "नाम: " + name, "मोबाइल: " + phone, "पता: " + addr);

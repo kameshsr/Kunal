@@ -88,10 +88,14 @@ for f in sorted(PRODUCTS.glob("*.json")):
         errors.append(f"{label}: category is missing")
     if not re.fullmatch(r"images/[^/]+", image) or not (ROOT / image).is_file():
         errors.append(f"{label}: photo is missing")
-    items.append((p.get("order") or 10**9, f.stem, {
+    item = {
         "id": f.stem, "category": category, "name": name,
         "nameEn": p.get("nameEn") or "", "price": price, "image": image,
-    }))
+    }
+    pack_size = str(p.get("packSize") or "").strip()
+    if pack_size:
+        item["packSize"] = pack_size
+    items.append((p.get("order") or 10**9, f.stem, item))
 
 if errors:
     for e in errors:
