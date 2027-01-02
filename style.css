@@ -35,3 +35,14 @@ footer a{color:#8a1c1c;margin:0 6px}
 .upi-box img[hidden]{display:none}
 .pay input{width:auto}
 .cat{margin:18px 0 8px;font-size:1.25rem;color:#8a1c1c}
+.color-label{font-size:.95rem;font-weight:600}
+.color-label.ask,.why{color:#b00}
+.colors{display:flex;flex-wrap:wrap;gap:8px}
+.color{min-height:40px;padding:6px 12px;border:1px solid #999;border-radius:20px;background:#fff;color:#222;font:inherit;font-size:.95rem;cursor:pointer}
+.color[aria-pressed=true]{border-color:#8a1c1c;background:#8a1c1c;color:#fff}
+.color:disabled{border-style:dashed;color:#666;cursor:not-allowed}
+.card .qty{margin-top:auto}
+.sold-out img{opacity:.5}
+.sold-note{width:100%;padding:8px;border-radius:8px;background:#eee;color:#555;text-align:center}
+.why{font-size:.9rem}
+.remove{padding:8px 12px;border:1px solid #b00;border-radius:8px;background:#fff;color:#b00;font:inherit;font-size:.95rem;cursor:pointer}
